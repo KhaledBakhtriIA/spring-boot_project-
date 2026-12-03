@@ -1,6 +1,10 @@
 package tn.esprit.awelproj.controllers;
 
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.awelproj.dto.ReservationDTO;
 import tn.esprit.awelproj.models.Reservation;
 import tn.esprit.awelproj.service.Reservationservice;
 
@@ -15,8 +19,9 @@ public class ReservationController {
         this.reservationservice = reservationservice;
     }
     @PostMapping("/ajouterreservation")
-    public void ajouterReservation(@RequestBody Reservation reservation) {
-        reservationservice.saveReservation(reservation);
+    public ResponseEntity<Reservation> ajouterReservation(@Valid @RequestBody ReservationDTO dto) {
+        Reservation creee = reservationservice.creerReservation(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(creee);
     }
     @DeleteMapping("/deletereservation/{id}")
     public void deleteReservation(@PathVariable Long id) {
