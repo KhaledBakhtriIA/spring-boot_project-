@@ -1,6 +1,10 @@
 package tn.esprit.awelproj.controllers;
 
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.awelproj.dto.VehiculeDTO;
 import tn.esprit.awelproj.models.StatutVehicule;
 import tn.esprit.awelproj.models.Vehicule;
 import tn.esprit.awelproj.repository.VehiculeReposietory;
@@ -23,8 +27,9 @@ public class VehiculeController {
     }
 
     @PostMapping("/ajoutervehicule")
-    public void ajouterVehicule(@RequestBody Vehicule vehicule) {
-        vehiculeservice.saveVehicule(vehicule);
+    public ResponseEntity<Vehicule> ajouterVehicule(@Valid @RequestBody VehiculeDTO dto) {
+        Vehicule cree = vehiculeservice.creerVehicule(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(cree);
     }
 
     @DeleteMapping("/deletevehicule/{id}")
